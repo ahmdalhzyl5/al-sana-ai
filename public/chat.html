@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>AL Sana AI - الدردشة</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f0ff;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    #header {
+      background: #a76cff;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    #chatbox {
+      flex: 1;
+      overflow-y: auto;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .message {
+      padding: 10px 15px;
+      border-radius: 12px;
+      max-width: 70%;
+      word-wrap: break-word;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .user {
+      align-self: flex-start;
+      background: #e0ccff;
+      color: #4b0082;
+    }
+
+    .ai {
+      align-self: flex-end;
+      background: #fff;
+      color: #000;
+    }
+
+    #input-area {
+      display: flex;
+      padding: 10px;
+      gap: 10px;
+      border-top: 2px solid #a76cff;
+      background: #fff;
+    }
+
+    #message {
+      flex: 1;
+      padding: 12px;
+      font-size: 16px;
+      border: 2px solid #a76cff;
+      border-radius: 10px;
+    }
+
+    #send-btn {
+      padding: 12px 20px;
+      background: #a76cff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    #send-btn:hover {
+      background: #8a4fff;
+    }
+  </style>
+</head>
+<body>
+  <div id="header">مرحبا! جاري تحميل المعلومات...</div>
+  <div id="chatbox"></div>
+
+  <div id="input-area">
+    <input type="text" id="message" placeholder="اكتب رسالة">
+    <button id="send-btn" onclick="sendMessage()">إرسال</button>
+  </div>
+
+  <script>
+    const student = JSON.parse(localStorage.getItem("student"));
+
+    if (!student) {
+      window.location.href = "index.html";
+    } else {
+      document.getElementById("header").innerText = 
+        `مرحبا ${student.Name}! كيف يمكنني مساعدتك اليوم؟\nالصف: ${student.Class} - مربي الصف: ${student.Homeroom}`;
+    }
+
+    async function sendMessage() {
+      const msgInput = document.getElementById("message");
+      const msg = msgInput.value.trim();
+      if (!msg) return;
+
+      appendMessage(msg, "user");
+      msgInput.value = "";
+
+      try {
+        const res = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: msg, student })
+        });
+        const data = await res.json();
+        appendMessage(data.reply, "ai");
+      } catch {
+        appendMessage("خطأ: لم يتم الاتصال بالخادم!", "ai");
+      }
+    }
+
+    function appendMessage(text, sender) {
+      const div = document.createElement("div");
+      div.className = `message ${sender}`;
+      div.innerText = text;
+      document.getElementById("chatbox").appendChild(div);
+      div.scrollIntoView();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+[
+  {
+    "timestamp": "2025-10-28T17:35:52.309Z",
+    "student_id": "101",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    "message": "opened_chat"
+  },
+  {
+    "timestamp": "2025-10-28T17:37:06.955Z",
+    "student_id": "101",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    "message": "opened_chat"
+  },
+  {
+    "timestamp": "2025-10-28T17:37:36.284Z",
+    "student_id": "102\\",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    "message": "opened_chat"
+  },
+  {
+    "timestamp": "2025-10-28T17:38:58.026Z",
+    "student_id": "101",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    "message": "opened_chat"
+  },
+  {
+    "timestamp": "2025-10-28T17:39:54.552Z",
+    "student_id": "101",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    "message": "مين معلم الرياضيات تبعي؟"
+  },
+  {
+    "timestamp": "2025-10-28T17:40:46.295Z",
+    "student_id": "101",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
+    "message": "opened_chat"
+  }
+]
